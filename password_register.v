@@ -11,7 +11,7 @@ module password_register (
             password_out <= 16'd0;
 
         else if (submit)
-            password_out <= password_in;
+            password_out <= password_in;    // here password_out is internally stored 
     end
 
 endmodule
