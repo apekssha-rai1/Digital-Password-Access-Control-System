@@ -2,8 +2,8 @@ module attempt_counter (
     input clk,
     input reset,
     input clear,
-    input wrong_attempt,
-    output reg [1:0] attempts,
+    input wrong_attempt,         // delte it
+    output reg [1:0] attempts,   // 2 bit bcz it can count only from 0-3 means 4th time it will be lockout and it stores how many incorrect attempts have occurred
     output lock_trigger
 );
 
