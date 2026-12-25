@@ -2,8 +2,8 @@ module password_comparator #(
     parameter [15:0] CORRECT_PASSWORD = 16'h1234
 )(
     input [15:0] entered_password,
-    output correct,
-    output valid_bcd
+    output correct,    // this checks if the entered password matches our predefined password which is 1234
+    output valid_bcd  //4 bits can represent 0–15. We only want 0–9. so if entered is 4'b1A23 its invalid 
 );
 
     wire [3:0] d0, d1, d2, d3;
