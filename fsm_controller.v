@@ -4,7 +4,7 @@ module fsm_controller (
     input reset,
     input submit,
     input correct,
-    input lock_trigger,
+    input [1:0] attempts,
     input lock_done,
 
     output reg capture_password,
@@ -53,14 +53,15 @@ module fsm_controller (
             end
 
             CHECK: begin
-                if (correct)
+               if (correct)
                     next_state = UNLOCK;
 
-                else if (lock_trigger)
-                    next_state = LOCKOUT;
+               else if (attempts == 2'd2)
+                             next_state = LOCKOUT;
 
                 else
                     next_state = ERROR;
+                
             end
 
             UNLOCK: begin
@@ -72,10 +73,13 @@ module fsm_controller (
             end
 
             LOCKOUT: begin
-                if (lock_done)
-                    next_state = IDLE;
-            end
+                     locked = 1'b1;
+                     start_lockout = 1'b1;
 
+                      if (lock_done)
+                             clear_attempts = 1'b1;
+            end
+            
             default: begin
                 next_state = IDLE;
             end
