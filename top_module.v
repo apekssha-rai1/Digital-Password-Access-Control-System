@@ -21,8 +21,6 @@ module password_access_system #(
     wire wrong_attempt;
     wire clear_attempts;
     wire start_lockout;
-
-    wire lock_trigger;
     wire lock_done;
 
     password_register PR1 (
@@ -47,7 +45,6 @@ module password_access_system #(
         .clear(clear_attempts),
         .wrong_attempt(wrong_attempt),
         .attempts(attempts),
-        .lock_trigger(lock_trigger)
     );
 
     lockout_timer #(
@@ -64,7 +61,7 @@ module password_access_system #(
         .reset(reset),
         .submit(submit),
         .correct(correct && valid_bcd),
-        .lock_trigger(lock_trigger),
+        .attempts(attempts),
         .lock_done(lock_done),
 
         .capture_password(capture_password),
